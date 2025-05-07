@@ -1,0 +1,39 @@
+﻿@model IEnumerable<PG>
+
+@{
+    ViewData["Title"] = "Lista de PG's";
+}
+
+<h2>Pequenos Grupos</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-gradient">Cadastrar Novo PG</a>
+</p>
+
+<table class="table table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th>Logo</th>
+            <th>Nome</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @if (item.Imagem != null)
+                    {
+                        <img src="data:image/jpeg;base64,@Convert.ToBase64String(item.Imagem)" width="40" class="rounded-circle" />
+                    }
+                </td>
+                <td>@item.Nome_PG</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.ID_PG">Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.ID_PG">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

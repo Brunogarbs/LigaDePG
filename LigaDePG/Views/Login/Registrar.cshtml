@@ -1,0 +1,45 @@
+﻿@model Usuarios
+
+@{
+    ViewData["Title"] = "Cadastro";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h3 class="text-center mb-4">Criar Usuário</h3>
+
+            <form asp-action="Registrar" method="post">
+                <div class="form-group mb-3">
+                    <label asp-for="Usuario"></label>
+                    <input asp-for="Usuario" class="form-control" />
+                    <span asp-validation-for="Usuario" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Senha"></label>
+                    <input asp-for="Senha" class="form-control" />
+                    <span asp-validation-for="Senha" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label asp-for="Confirmacao"></label>
+                    <input asp-for="Confirmacao" class="form-control" />
+                    <span asp-validation-for="Confirmacao" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Cadastrar</button>
+            </form>
+            @if (ViewBag.Erro != null)
+            {
+                <div class="text-danger text-center mt-3">@ViewBag.Erro</div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

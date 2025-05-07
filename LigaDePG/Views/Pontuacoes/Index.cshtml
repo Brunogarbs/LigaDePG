@@ -1,0 +1,38 @@
+﻿@model IEnumerable<Pontuacao>
+
+@{
+    ViewData["Title"] = "Pontuações";
+}
+
+<h2>Lista de Pontuações</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-gradient">Nova Pontuação</a>
+</p>
+
+<table class="table table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th>Evento</th>
+            <th>Pontos</th>
+            <th>PG</th>
+            <th>Usuário</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Evento</td>
+                <td>@item.Pontos</td>
+                <td>@item.PG.Nome_PG</td>
+                <td>@item.Usuario</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.ID_Pontuacao">Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.ID_Pontuacao">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

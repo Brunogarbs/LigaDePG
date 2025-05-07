@@ -1,0 +1,149 @@
+﻿/* Fundo leve */
+body {
+    background: linear-gradient(to bottom, #f3ecff, #fff); /* Roxo bem claro até branco */
+    color: #2c0057;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Título */
+h2 {
+    color: #8000ff;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px #ccc;
+}
+
+/* Header estilizado */
+header .navbar {
+    background: linear-gradient(to right, #8000ff, #ff004c); /* Roxo → Vermelho */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    padding: 0.7rem 1.2rem;
+    border: none;
+}
+
+.navbar-brand img {
+    height: 50px;
+    margin-right: 10px;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand img:hover {
+    transform: scale(1.1);
+}
+
+.navbar-nav .nav-link {
+    color: white !important;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    transition: background 0.3s, color 0.3s;
+    border-radius: 8px;
+}
+
+    .navbar-nav .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+    }
+
+
+.table th {
+    background: #8000ff;
+    color: white;
+    overflow: hidden;
+}
+
+.table {
+    text-align: center;
+}
+
+
+/* Cartões do pódio */
+.card {
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 12px;
+}
+
+    /* 1º lugar - Ouro */
+.card.border-success {
+    border-color: #ffd700 !important;
+}
+
+.card-header.bg-success {
+    background: linear-gradient(to right, #ffd700, #fff8b0);
+    color: #3c006e;
+}
+
+/* 2º lugar - Prata */
+.card.border-warning {
+    border-color: #c0c0c0 !important;
+}
+
+.card-header.bg-warning {
+    background: linear-gradient(to right, #c0c0c0, #f4f4f4);
+    color: #3c006e;
+}
+
+/* 3º lugar - Bronze */
+.card.border-secondary {
+    border-color: #cd7f32 !important;
+}
+
+.card-header.bg-secondary {
+    background: linear-gradient(to right, #cd7f32, #f1d4b0);
+    color: white;
+}
+
+/* Tabela */
+.table thead {
+    background-color: #2c0057;
+    color: white;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f3e0ff; /* leve roxo */
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+/* Avatar PG */
+img.rounded-circle {
+    border: 2px solid #fff;
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+/* Tabela colorida para posições 1 a 3 (opcional) */
+.table tbody tr:nth-child(1) {
+    background-color: #fffacd; /* Ouro claro */
+}
+
+.table tbody tr:nth-child(2) {
+    background-color: #e8e8e8; /* Prata claro */
+}
+
+.table tbody tr:nth-child(3) {
+    background-color: #f5e0c6; /* Bronze claro */
+}
+
+.btn-gradient {
+    background: linear-gradient(to right, #8000ff, #ff004c);
+    color: white;
+    font-weight: 600;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.btn-gradient:hover {
+    background: linear-gradient(to right, #6a00cc, #e6003d);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+
+.footer {
+    background-color: #f2e7ff;
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 0.9rem;
+}

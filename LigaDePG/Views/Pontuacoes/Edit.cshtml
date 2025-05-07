@@ -1,0 +1,30 @@
+﻿@model Pontuacao
+
+@{
+    ViewData["Title"] = "Editar Pontuação";
+}
+
+<h2>Editar Pontuação</h2>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="ID_Pontuacao" />
+
+    <div class="form-group">
+        <label asp-for="Evento"></label>
+        <input asp-for="Evento" class="form-control" />
+        <span asp-validation-for="Evento" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Pontos"></label>
+        <input asp-for="Pontos" class="form-control" />
+        <span asp-validation-for="Pontos" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ID_PG">Personagem</label>
+        <select asp-for="ID_PG" class="form-control" asp-items="ViewBag.ID_PG"></select>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-gradient">Atualizar</button>
+</form>

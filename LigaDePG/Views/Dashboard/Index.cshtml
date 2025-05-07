@@ -1,0 +1,77 @@
+﻿@model DashboardController.DashboardViewModel
+
+<link href="~/css/DashBoard.css" rel="stylesheet" />
+
+@{
+    ViewData["Title"] = "Ranking de Pontuações";
+}
+
+<h2 class="text-center my-4">🏆 Ranking de PG's</h2>
+
+<!-- Cards do Pódio -->
+<div class="row justify-content-center mb-4">
+    @if (Model.Ranking.Count > 0)
+    {
+        <div class="col-md-3 text-center">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">🥇 1º Lugar</div>
+                <div class="card-body">
+                    <h4>@Model.Ranking.ElementAtOrDefault(0)?.Nome_PG</h4>
+                    <p><strong>Pontos: @Model.Ranking.ElementAtOrDefault(0)?.TotalPontos</strong></p>
+                </div>
+            </div>
+        </div>
+    }
+    @if (Model.Ranking.Count > 0)
+    {
+        <div class="col-md-3 text-center">
+            <div class="card border-warning">
+                <div class="card-header bg-warning text-white">🥈 2º Lugar</div>
+                <div class="card-body">
+                    <h5>@Model.Ranking.ElementAtOrDefault(1)?.Nome_PG</h5>
+                    <p>Pontos: @Model.Ranking.ElementAtOrDefault(1)?.TotalPontos</p>
+                </div>
+            </div>
+        </div>
+    }
+    @if (Model.Ranking.Count > 2)
+    {
+        <div class="col-md-3 text-center">
+            <div class="card border-secondary">
+                <div class="card-header bg-secondary text-white">🥉 3º Lugar</div>
+                <div class="card-body">
+                    <h5>@Model.Ranking.ElementAtOrDefault(2)?.Nome_PG</h5>
+                    <p>Pontos: @Model.Ranking.ElementAtOrDefault(2)?.TotalPontos</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Tabela Completa -->
+<table class="table table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th>Logo</th>
+            <th>Posição</th>
+            <th>PG</th>
+            <th>Total de Pontos</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (int i = 0; i < Model.Ranking.Count; i++)
+        {
+            var item = Model.Ranking[i];
+            <tr class="@(i == 0 ? "" : i == 1 ? "" : i == 2 ? "" : "")">
+                <td>@if (item.Imagem != null)
+                    {
+                    <img src="data:image/jpeg;base64,@Convert.ToBase64String(item.Imagem)" width="40" class="rounded-circle" />
+                    }
+                </td>
+                <td>@(i + 1)º</td>
+                <td>@item.Nome_PG</td>
+                <td>@item.TotalPontos</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,15 @@
+﻿@model Pontuacao
+
+@{
+    ViewData["Title"] = "Excluir Pontuação";
+}
+
+<h2>Confirmar Exclusão</h2>
+
+<h4>Deseja excluir a pontuação do evento <strong>@Model.Evento</strong> de <strong>@Model.PG?.Nome_PG</strong>?</h4>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="ID_Pontuacao" />
+    <button type="submit" class="btn btn-gradient">Excluir</button>
+    <a asp-action="Index" class="btn btn-gradient">Cancelar</a>
+</form>
