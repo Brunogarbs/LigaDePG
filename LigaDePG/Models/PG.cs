@@ -1,15 +1,21 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
-public class PG
+namespace LigaDePG.Models
 {
-    [Key]
-    public int ID_PG { get; set; }
+    [Table("PGs")]
+    public class PG
+    {
+        [Key]
+        [Column("ID_PG")]
+        public int IdPG { get; set; }
 
-    [Required]
-    [MaxLength(100)]
-    public string? Nome_PG { get; set; }
-    public byte[]? Imagem { get; set; }
+        [Column("Nome_PG")]
+        public string? NomePG { get; set; }
 
-    public ICollection<Pontuacao>? Pontuacoes { get; set; }
+        [Column("Imagem")]
+        public byte[]? Imagem { get; set; }
+
+        public virtual ICollection<Pontuacao> Pontuacoes { get; set; } = new List<Pontuacao>();
+    }
 }

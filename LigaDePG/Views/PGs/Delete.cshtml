@@ -6,10 +6,10 @@
 
 <h2>Confirmar Exclusão</h2>
 
-<h4>Tem certeza que deseja excluir o personagem <strong>@Model.Nome_PG</strong>?</h4>
+<h4>Tem certeza que deseja excluir o personagem <strong>@Model.NomePG</strong>?</h4>
 
 <form asp-action="Delete">
-    <input type="hidden" asp-for="ID_PG" />
+    <input type="hidden" asp-for="IdPG" />
     <button type="submit" class="btn btn-gradient">Excluir</button>
     <a asp-action="Index" class="btn btn-gradient">Cancelar</a>
 </form>
