@@ -1,107 +1,45 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using System.Threading.Tasks;
-using System.Linq;
-using Microsoft.AspNetCore.Authorization;
+﻿using LigaDePG.DTOs.Pontuacao;
+using LigaDePG.DTOs.Pontuacao;
+using LigaDePG.Services;
+using Microsoft.AspNetCore.Mvc;
 
-public class PontuacoesController : Controller
+namespace LigaDePG.Controllers
 {
-    private readonly AppDbContext _context;
-
-    public PontuacoesController(AppDbContext context)
+    public class PontuacaoController : Controller
     {
-        _context = context;
-    }
+        private readonly PontuacaoService _service;
 
-    [Authorize]
-    public async Task<IActionResult> Index()
-    {
-        var pontuacoes = _context.Pontuacoes.Include(p => p.PG);
-        return View(await pontuacoes.ToListAsync());
-    }
-
-    [Authorize]
-    public IActionResult Create()
-    {
-        ViewData["ID_PG"] = new SelectList(_context.PGs, "ID_PG", "Nome_PG");
-        return View();
-    }
-
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Evento,Pontos,ID_PG")] Pontuacao pontuacao)
-    {
-        if (ModelState.IsValid)
+        public PontuacaoController(PontuacaoService service)
         {
-            pontuacao.Usuario = User.Identity?.Name;
+            _service = service;
+        }
 
-            _context.Add(pontuacao);
-            await _context.SaveChangesAsync();
+        public async Task<IActionResult> Index()
+        {
+            var dados = await _service.GetAllAsync();
+            return View(dados);
+        }
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(PontuacaoCreateDTO dto)
+        {
+            if (!ModelState.IsValid)
+                return View(dto);
+
+            var ok = await _service.CreateAsync(dto);
+            if (!ok)
+            {
+                ModelState.AddModelError("", "PG não encontrado.");
+                return View(dto);
+            }
+
             return RedirectToAction(nameof(Index));
         }
-        ViewData["ID_PG"] = new SelectList(_context.PGs, "ID_PG", "Nome_PG", pontuacao.ID_PG);
-        return View(pontuacao);
-    }
-
-    [Authorize]
-    public async Task<IActionResult> Edit(int? id)
-    {
-        if (id == null) return NotFound();
-
-        var pontuacao = await _context.Pontuacoes.FindAsync(id);
-        if (pontuacao == null) return NotFound();
-
-        ViewData["ID_PG"] = new SelectList(_context.PGs, "ID_PG", "Nome_PG", pontuacao.ID_PG);
-        return View(pontuacao);
-    }
-
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, [Bind("ID_Pontuacao,Evento,Pontos,ID_PG")] Pontuacao pontuacao)
-    {
-        if (id != pontuacao.ID_Pontuacao) return NotFound();
-
-        if (ModelState.IsValid)
-        {
-            try
-            {
-                _context.Update(pontuacao);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.Pontuacoes.Any(e => e.ID_Pontuacao == id)) return NotFound();
-                else throw;
-            }
-            return RedirectToAction(nameof(Index));
-        }
-        ViewData["ID_PG"] = new SelectList(_context.PGs, "ID_PG", "Nome_PG", pontuacao.ID_PG);
-        return View(pontuacao);
-    }
-
-    [Authorize]
-
-    public async Task<IActionResult> Delete(int? id)
-    {
-        if (id == null) return NotFound();
-
-        var pontuacao = await _context.Pontuacoes
-            .Include(p => p.PG)
-            .FirstOrDefaultAsync(m => m.ID_Pontuacao == id);
-
-        if (pontuacao == null) return NotFound();
-
-        return View(pontuacao);
-    }
-
-    [HttpPost, ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int id)
-    {
-        var pontuacao = await _context.Pontuacoes.FindAsync(id);
-        _context.Pontuacoes.Remove(pontuacao);
-        await _context.SaveChangesAsync();
-        return RedirectToAction(nameof(Index));
     }
 }

@@ -26,11 +26,11 @@
             <tr>
                 <td>@item.Evento</td>
                 <td>@item.Pontos</td>
-                <td>@item.PG.Nome_PG</td>
+                <td>@item.PG!.NomePG</td>
                 <td>@item.Usuario</td>
                 <td>
-                    <a asp-action="Edit" asp-route-id="@item.ID_Pontuacao">Editar</a> |
-                    <a asp-action="Delete" asp-route-id="@item.ID_Pontuacao">Excluir</a>
+                    <a asp-action="Edit" asp-route-id="@item.IdPontuacao">Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.IdPontuacao">Excluir</a>
                 </td>
             </tr>
         }

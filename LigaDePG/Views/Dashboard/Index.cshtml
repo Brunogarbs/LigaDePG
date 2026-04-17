@@ -1,4 +1,4 @@
-﻿@model DashboardController.DashboardViewModel
+﻿@model LigaDePG.DTOs.Dashboard.DashboardViewModel
 
 <link href="~/css/DashBoard.css" rel="stylesheet" />
 
@@ -8,47 +8,72 @@
 
 <h2 class="text-center my-4">🏆 Ranking de PG's</h2>
 
-<!-- Cards do Pódio -->
+<!-- 🏆 Pódio -->
 <div class="row justify-content-center mb-4">
-    @if (Model.Ranking.Count > 0)
+
+    @if (Model.PrimeiroLugar != null)
     {
         <div class="col-md-3 text-center">
             <div class="card border-success">
                 <div class="card-header bg-success text-white">🥇 1º Lugar</div>
                 <div class="card-body">
-                    <h4>@Model.Ranking.ElementAtOrDefault(0)?.Nome_PG</h4>
-                    <p><strong>Pontos: @Model.Ranking.ElementAtOrDefault(0)?.TotalPontos</strong></p>
+                    
+                    @if (Model.PrimeiroLugar.Imagem != null)
+                    {
+                        <img src="data:image/jpeg;base64,@Convert.ToBase64String(Model.PrimeiroLugar.Imagem)"
+                             width="60" class="rounded-circle mb-2" />
+                    }
+
+                    <h4>@Model.PrimeiroLugar.NomePG</h4>
+                    <p><strong>Pontos: @Model.PrimeiroLugar.TotalPontos</strong></p>
                 </div>
             </div>
         </div>
     }
-    @if (Model.Ranking.Count > 0)
+
+    @if (Model.SegundoLugar != null)
     {
         <div class="col-md-3 text-center">
             <div class="card border-warning">
                 <div class="card-header bg-warning text-white">🥈 2º Lugar</div>
                 <div class="card-body">
-                    <h5>@Model.Ranking.ElementAtOrDefault(1)?.Nome_PG</h5>
-                    <p>Pontos: @Model.Ranking.ElementAtOrDefault(1)?.TotalPontos</p>
+
+                    @if (Model.SegundoLugar.Imagem != null)
+                    {
+                        <img src="data:image/jpeg;base64,@Convert.ToBase64String(Model.SegundoLugar.Imagem)"
+                             width="50" class="rounded-circle mb-2" />
+                    }
+
+                    <h5>@Model.SegundoLugar.NomePG</h5>
+                    <p>Pontos: @Model.SegundoLugar.TotalPontos</p>
                 </div>
             </div>
         </div>
     }
-    @if (Model.Ranking.Count > 2)
+
+    @if (Model.TerceiroLugar != null)
     {
         <div class="col-md-3 text-center">
             <div class="card border-secondary">
                 <div class="card-header bg-secondary text-white">🥉 3º Lugar</div>
                 <div class="card-body">
-                    <h5>@Model.Ranking.ElementAtOrDefault(2)?.Nome_PG</h5>
-                    <p>Pontos: @Model.Ranking.ElementAtOrDefault(2)?.TotalPontos</p>
+
+                    @if (Model.TerceiroLugar.Imagem != null)
+                    {
+                        <img src="data:image/jpeg;base64,@Convert.ToBase64String(Model.TerceiroLugar.Imagem)"
+                             width="50" class="rounded-circle mb-2" />
+                    }
+
+                    <h5>@Model.TerceiroLugar.NomePG</h5>
+                    <p>Pontos: @Model.TerceiroLugar.TotalPontos</p>
                 </div>
             </div>
         </div>
     }
+
 </div>
 
-<!-- Tabela Completa -->
+<!-- 📊 Tabela -->
 <table class="table table-hover">
     <thead class="thead-dark">
         <tr>
@@ -62,14 +87,17 @@
         @for (int i = 0; i < Model.Ranking.Count; i++)
         {
             var item = Model.Ranking[i];
-            <tr class="@(i == 0 ? "" : i == 1 ? "" : i == 2 ? "" : "")">
-                <td>@if (item.Imagem != null)
+
+            <tr>
+                <td>
+                    @if (item.Imagem != null)
                     {
-                    <img src="data:image/jpeg;base64,@Convert.ToBase64String(item.Imagem)" width="40" class="rounded-circle" />
+                        <img src="data:image/jpeg;base64,@Convert.ToBase64String(item.Imagem)"
+                             width="40" class="rounded-circle" />
                     }
                 </td>
                 <td>@(i + 1)º</td>
-                <td>@item.Nome_PG</td>
+                <td>@item.NomePG</td>
                 <td>@item.TotalPontos</td>
             </tr>
         }

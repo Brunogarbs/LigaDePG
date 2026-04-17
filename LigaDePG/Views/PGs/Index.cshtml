@@ -1,38 +1,20 @@
-﻿@model IEnumerable<PG>
+﻿@model List<LigaDePG.DTOs.PG.PGResponseDTO>
 
-@{
-    ViewData["Title"] = "Lista de PG's";
-}
+<h2>Ranking de PGs</h2>
 
-<h2>Pequenos Grupos</h2>
-
-<p>
-    <a asp-action="Create" class="btn btn-gradient">Cadastrar Novo PG</a>
-</p>
-
-<table class="table table-hover">
-    <thead class="thead-dark">
+<table class="table">
+    <thead>
         <tr>
-            <th>Logo</th>
-            <th>Nome</th>
-            <th>Ações</th>
+            <th>PG</th>
+            <th>Total de Pontos</th>
         </tr>
     </thead>
     <tbody>
-        @foreach (var item in Model)
+        @foreach (var item in Model.OrderByDescending(x => x.TotalPontuacao))
         {
             <tr>
-                <td>
-                    @if (item.Imagem != null)
-                    {
-                        <img src="data:image/jpeg;base64,@Convert.ToBase64String(item.Imagem)" width="40" class="rounded-circle" />
-                    }
-                </td>
-                <td>@item.Nome_PG</td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.ID_PG">Editar</a> |
-                    <a asp-action="Delete" asp-route-id="@item.ID_PG">Excluir</a>
-                </td>
+                <td>@item.NomePG</td>
+                <td>@item.TotalPontuacao</td>
             </tr>
         }
     </tbody>
